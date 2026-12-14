@@ -1,27 +1,22 @@
-1936·世界霸权 v0.2（玩法原型）
-=================================
+1936·世界霸权 — 地图优先原型 v1-map
 
-本版本的重点是玩法循环，不是完整地图或真实AI：
-- 自然语言行动输入；支持多条行动先加入“本回合安排”队列，再统一发送。
-- 发送后生成多段故事：背景、各项行动的部门执行、外国反应、实际影响、后续悬念。
-- 时间根据命令类型估算推进天数，不按固定月份推进。
-- 顾问建议根据本轮命令类型生成，并在每次模拟后更新。
-- 外交会话、国家关系、历史记录、世界自主事件。
-- 浏览器本地存档；PWA基础配置。
+部署：
+1. 将 index.html、manifest.webmanifest、sw.js 上传到 GitHub 仓库根目录。
+2. GitHub 仓库 Settings > Pages > Deploy from a branch > main > /(root) > Save。
+3. 等待 Pages 发布后，用 HTTPS 地址在安卓 Chrome 打开。
 
-重要限制：
-这是离线规则/模板模拟原型，不是真正的大语言模型，也没有连接OpenAI API。
-故事中的国家反应是演示性模拟，不是史实预测。当前地图为界面示意图，不具备真实省份边界、精确领土和战线。
-下一阶段应接入真实历史数据库/GeoJSON、结构化世界状态、事件调度器、角色记忆与安全的后端AI服务。
-切勿把OpenAI API密钥写入公开仓库的前端代码。
+本原型功能：
+- MapLibre 俯视地图，支持缩放、拖动、点击地区。
+- 历史底图使用 aourednik/historical-basemaps 的 world_1938.geojson 快照。
+- 1938边界仅作为1936场景近似底图，不能当作精确1936史实。
+- 图层按钮提供政治/军事/外交/经济视觉入口；后面三种目前是占位显示，不含真实数据层。
+- 输入“模拟占领：地区底图名称 -> 国家名称”可测试一个地区控制者改变，地图会重新着色。
+- 普通命令只记录意图，不假装完成真实AI推演。
+- 不是完整游戏；未接入OpenAI API、完整国家AI、战争/军队系统、精确1936边界或省级地图。
 
-安卓安装：
-1. 将 ZIP 解压。
-2. 把 index.html、manifest.webmanifest、sw.js 上传到 GitHub 仓库根目录，覆盖旧版本。
-3. GitHub 仓库 Settings > Pages，确认 Deploy from a branch / main / (root)。
-4. 等待部署完成后，用 Chrome 打开 GitHub Pages 网址。
-5. Chrome 右上角 ⋮ > 安装应用 / 添加到主屏幕。
-6. 首次打开需联网；PWA缓存会尽量保留基本页面。
-
-本地测试：
-直接用浏览器打开 index.html 可测试核心功能；PWA安装需HTTPS托管环境。
+数据与技术：
+- MapLibre GL JS: https://maplibre.org/
+- Historical basemaps: https://github.com/aourednik/historical-basemaps
+- 历史数据项目采用GPL-3.0；使用/再分发时请遵守其许可及署名要求。
+- 地图样式使用 OpenFreeMap 在线服务，需联网。
+- 当前尚未实现可靠存档；刷新后地图状态/命令历史不会持久保存。

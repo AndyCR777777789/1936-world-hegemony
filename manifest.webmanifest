@@ -1,9 +1,9 @@
 {
-  "name": "1936·世界霸权",
-  "short_name": "世界霸权",
+  "name": "1936·世界霸权 地图原型",
+  "short_name": "1936霸权",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
+  "background_color": "#0c1420",
+  "theme_color": "#101a27",
   "lang": "zh-CN"
 }
