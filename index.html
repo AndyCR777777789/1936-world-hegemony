@@ -2,135 +2,142 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101a28"><meta name="description" content="1936 世界霸权：全球历史战略模拟器">
+<meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<title>1936 · 世界霸权</title>
+<title>1936·世界霸权</title>
 <style>
-:root{--bg:#0b1320;--panel:#121f30;--panel2:#192a3d;--line:#2a4058;--gold:#d6b36a;--muted:#91a4b8;--text:#edf3f8;--green:#68c49a;--red:#e27c78}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263b50 0,#0b1320 55%);color:var(--text);font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
-header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid var(--line);background:#0c1725eF;position:sticky;top:0;z-index:5}
-.brand{font-weight:800;letter-spacing:1px}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px}
-.pill{border:1px solid var(--line);border-radius:20px;padding:6px 10px;color:var(--muted);font-size:11px}
-main{max-width:1100px;margin:auto;padding:12px;display:grid;gap:12px}
-.topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.stat,.panel{background:linear-gradient(145deg,#17283b,#101d2d);border:1px solid var(--line);border-radius:12px}
-.stat{padding:9px}.stat label{display:block;color:var(--muted);font-size:10px}.stat b{font-size:16px;color:#f4d99a}
-.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:12px}
-.panel{padding:12px;min-width:0}.panel h2{font-size:13px;margin:0 0 10px;color:#e7d3a3;letter-spacing:.5px}
-.mapwrap{position:relative;overflow:hidden;border-radius:10px;background:radial-gradient(ellipse at 50% 48%,#34546a,#142a3d 60%,#0c1c2b);border:1px solid #38516a}
-svg{display:block;width:100%;height:auto;min-height:230px}.land{fill:#71877f;stroke:#a2b4a3;stroke-width:1.2;opacity:.9;filter:drop-shadow(0 3px 2px #07111c)}.country{cursor:pointer;transition:.15s}.country:hover{fill:#d8b66e;stroke:#fff;stroke-width:2}.country.selected{fill:#d6a94e;stroke:#fff3c9;stroke-width:2.5}
-.maplabel{font-size:10px;fill:#f5f1df;paint-order:stroke;stroke:#172b3b;stroke-width:2px;pointer-events:none}
-.mapnote{position:absolute;left:9px;bottom:8px;color:#d8e2e9;background:#07111caa;padding:5px 8px;border-radius:6px;font-size:10px}
-.countrygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-height:180px;overflow:auto}
-button,select,input{font:inherit}button{background:#263d53;color:var(--text);border:1px solid #45617b;border-radius:8px;padding:9px 11px;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:linear-gradient(135deg,#b58b43,#80602f);border-color:#d5b66d;color:#fff}button.ghost{background:#142438}.countrybtn{text-align:left;font-size:12px;padding:8px}.countrybtn.active{border-color:var(--gold);background:#3a3428}
-select,input{background:#0d1a29;color:var(--text);border:1px solid var(--line);padding:9px;border-radius:8px;width:100%}
-.row{display:flex;gap:7px;align-items:center}.row>*{flex:1}.muted{color:var(--muted)}.small{font-size:11px}.big{font-size:21px;font-weight:800}.bar{height:7px;background:#091522;border-radius:10px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b58b43,#e7ce8c)}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.feed{display:flex;flex-direction:column;gap:7px;max-height:270px;overflow:auto}.event{border-left:2px solid var(--gold);padding:7px 9px;background:#0d1a28;border-radius:0 7px 7px 0;font-size:12px;line-height:1.5}.event time{display:block;color:var(--gold);font-size:10px}
-.tabs{display:flex;gap:6px;overflow:auto}.tabs button{white-space:nowrap;font-size:11px;padding:7px 10px}.tabcontent{min-height:125px}.hidden{display:none!important}
-footer{text-align:center;color:#647b90;font-size:10px;padding:10px}
-.modal{position:fixed;inset:0;background:#020812cc;display:grid;place-items:center;z-index:10;padding:18px}.modalbox{width:min(520px,100%);max-height:90vh;overflow:auto;background:#142438;border:1px solid #49627b;border-radius:16px;padding:17px;box-shadow:0 20px 80px #000}.modalbox h1{font-size:21px;margin:0 0 5px}.modalbox p{color:var(--muted);line-height:1.6}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.topstats{grid-template-columns:repeat(2,1fr)}main{padding:9px}.mapwrap svg{min-height:230px}.panel{padding:10px}}
-</style>
-</head>
+:root{--bg:#0b1220;--panel:#121d2d;--panel2:#18263a;--line:#29384d;--muted:#91a2b8;--text:#e8eef7;--blue:#668cff;--gold:#e4b76a;--green:#65c69a;--red:#e47d7d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#243652 0,#0b1220 52%);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:#1a2940;border-radius:11px;padding:9px 12px}button.primary{background:linear-gradient(135deg,#547cff,#3861d9);border:0;font-weight:700}button:disabled{opacity:.4}
+header{position:sticky;top:0;z-index:10;background:#0d1726ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 14px}
+.top{display:flex;align-items:center;gap:10px;max-width:1180px;margin:auto}.brand{font-weight:800;letter-spacing:.5px;font-size:17px}.sub{font-size:11px;color:var(--muted)}.spacer{flex:1}.pill{border:1px solid var(--line);border-radius:20px;padding:4px 9px;color:#b9c8db;font-size:12px;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.panel{background:linear-gradient(180deg,#152237,#111b2b);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 35px #0002}
+.panelhead{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:700}.panelbody{padding:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}.stat{background:#142238;border:1px solid var(--line);border-radius:12px;padding:8px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:15px}
+.story{padding:16px 16px 18px;border-bottom:1px solid #29384d}.story:last-child{border:0}.storymeta{font-size:11px;color:var(--gold);display:flex;gap:8px;align-items:center}.story h2{font-size:20px;line-height:1.35;margin:7px 0 10px}.story p{margin:8px 0;color:#d4deeb;line-height:1.85}.story .lead{font-size:15.5px;color:#f1f4fa}.tag{display:inline-block;border:1px solid #40516a;color:#aebdd1;border-radius:20px;padding:2px 8px;font-size:11px;margin-right:5px}
+.queue{background:#101a29;border-top:1px solid var(--line);padding:12px}.queuehead{display:flex;align-items:center;justify-content:space-between;color:#b8c8dc;font-size:13px;margin-bottom:8px}.qitem{display:flex;gap:8px;align-items:flex-start;padding:9px;border:1px solid #31435b;background:#17263b;border-radius:12px;margin:7px 0}.qnum{background:#263b64;color:#bcd0ff;border-radius:50%;min-width:23px;height:23px;text-align:center;line-height:23px;font-size:12px}.qtext{flex:1;font-size:13px}.qitem button{padding:1px 7px;background:transparent;border:0;color:#a9b7c8}
+.composer{display:flex;gap:8px;align-items:end;margin-top:10px}.composer textarea{flex:1;min-height:48px;max-height:130px;resize:vertical;background:#0c1624;border:1px solid #34465e;border-radius:13px;color:white;padding:12px;outline:none}.composer textarea:focus{border-color:var(--blue)}
+.tabs{display:flex;gap:5px;overflow:auto;padding:8px;border-bottom:1px solid var(--line)}.tabs button{white-space:nowrap;font-size:12px;padding:7px 10px}.tabs button.active{background:#304c87;border-color:#5276bd}
+.rightcol{display:flex;flex-direction:column;gap:12px}.advisor{border-color:#78613b}.advisor .panelhead{color:#f0c77c}.advice{font-size:13px;color:#d8e0eb;padding:9px 0;border-bottom:1px solid #344052}.advice:last-child{border:0}.advice b{color:#f0c77c}.mini{font-size:12px;color:var(--muted)}.countryrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #26364b}.flag{font-size:22px}.countryrow small{display:block;color:var(--muted)}
+.mapbox{height:255px;background:radial-gradient(ellipse at 50% 45%,#213b4b,#101b2a 72%);position:relative;overflow:hidden}.mapbox svg{width:100%;height:100%}.maplabel{position:absolute;bottom:9px;left:12px;font-size:11px;color:#a9bacb;background:#101a2bcc;padding:4px 8px;border-radius:8px}
+.bottomnav{display:none;position:sticky;bottom:0;background:#0c1625f5;border-top:1px solid var(--line);padding:8px;justify-content:space-around;z-index:8}.bottomnav button{background:transparent;border:0;font-size:11px;color:var(--muted);padding:5px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:end;justify-content:center;z-index:30}.modal.show{display:flex}.sheet{background:#142136;border:1px solid #40516a;border-radius:18px 18px 0 0;padding:18px;width:min(600px,100%);max-height:80vh;overflow:auto}.sheet h3{margin-top:0}.sheet input{width:100%;padding:10px;border-radius:9px;background:#0d1726;border:1px solid var(--line);color:white;margin:6px 0}
+@media(max-width:780px){main{display:block;padding:9px}.rightcol{margin-top:10px}.stats{grid-template-columns:repeat(4,1fr)}.stat{padding:7px 6px}.stat b{font-size:13px}.story h2{font-size:18px}.bottomnav{display:flex}.desktopOnly{display:none}.mapbox{height:220px}}
+</style></head>
 <body>
-<header><div class="brand">1936 <span style="color:var(--gold)">·</span> 世界霸权<small>GLOBAL STRATEGY SIMULATOR</small></div><div class="pill" id="datePill">1936年1月</div></header>
+<header><div class="top"><div><div class="brand">1936 · 世界霸权</div><div class="sub">独立世界模拟器 · 原型 v0.2</div></div><span class="spacer"></span><span class="pill" id="datePill">1936年1月1日</span><span class="pill" id="countryPill">🇺🇸 美国</span><button id="saveBtn" title="保存">保存</button></div></header>
 <main>
-<section class="topstats">
- <div class="stat"><label>国库储备</label><b id="money">—</b></div><div class="stat"><label>工业能力</label><b id="industry">—</b></div><div class="stat"><label>人口</label><b id="population">—</b></div><div class="stat"><label>国家稳定</label><b id="stability">—</b></div>
-</section>
-<div class="layout">
- <section class="panel">
-  <h2>全球政治地图 · 1936</h2>
-  <div class="mapwrap">
-   <svg viewBox="0 0 720 350" role="img" aria-label="简化全球战略地图">
-    <defs><radialGradient id="ocean"><stop stop-color="#46677b"/><stop offset="1" stop-color="#142b3d"/></radialGradient></defs>
-    <rect width="720" height="350" fill="url(#ocean)"/>
-    <g class="land">
-     <path d="M35 75 L75 48 125 45 158 64 175 95 155 115 140 151 112 165 91 145 70 128 48 112Z"/>
-     <path d="M143 165 L176 175 192 210 180 249 162 290 145 268 139 229Z"/>
-     <path d="M300 70 L335 53 378 61 399 84 388 105 361 111 350 135 327 124 310 100Z"/>
-     <path d="M350 137 L390 128 425 151 420 196 398 235 377 263 357 230 345 190Z"/>
-     <path d="M390 69 L435 45 503 49 545 66 595 65 645 92 674 121 646 143 608 132 577 154 543 140 516 163 479 145 449 127 420 109Z"/>
-     <path d="M555 187 L585 176 615 194 628 228 608 255 580 247 563 220Z"/>
-     <path d="M665 280 L686 276 699 289 684 302 666 297Z"/>
-     <path d="M250 43 L265 35 278 45 268 56Z"/>
-    </g>
-    <g id="countryShapes">
-     <path class="country selected" data-id="GER" d="M365 83l19 -3 9 14 -10 15 -18 -5 -7 -11z"/>
-     <path class="country" data-id="FRA" d="M346 91l17 -4 8 15 -9 17 -17 -5 -5 -13z"/>
-     <path class="country" data-id="ITA" d="M378 111l9 7 2 20 -8 14 -5 -19 -7 -10z"/>
-     <path class="country" data-id="UK" d="M337 76l8 -9 7 10 -4 14 -9 1z"/>
-     <path class="country" data-id="US" d="M77 92l55 -10 34 15 -13 30 -45 11 -32 -17z"/>
-     <path class="country" data-id="CHN" d="M526 123l51 -7 32 19 -16 31 -53 0 -24 -20z"/>
-     <path class="country" data-id="JPN" d="M631 124l10 -9 8 15 -8 21 -9 -5z"/>
-     <path class="country" data-id="SOV" d="M402 75l75 -16 63 15 -10 44 -67 12 -49 -19z"/>
-     <path class="country" data-id="POL" d="M389 88l21 -4 10 13 -10 14 -22 -5z"/>
-     <path class="country" data-id="ESP" d="M325 119l26 -2 8 16 -20 10 -16 -9z"/>
-     <path class="country" data-id="BRA" d="M165 210l20 -8 19 22 -9 40 -18 25 -17 -33z"/>
-     <path class="country" data-id="TUR" d="M401 129l27 -4 9 10 -19 11 -19 -5z"/>
-     <path class="country" data-id="EGY" d="M398 166l22 -2 7 15 -20 9 -12 -9z"/>
-     <path class="country" data-id="CAN" d="M70 55l72 -12 33 19 -14 23 -75 4 -26 -15z"/>
-     <path class="country" data-id="AUS" d="M570 260l48 -5 24 18 -17 27 -45 -4 -20 -19z"/>
-    </g>
-    <g class="maplabel"><text x="95" y="110">美国</text><text x="368" y="100">德国</text><text x="351" y="108">法国</text><text x="450" y="95">苏联</text><text x="548" y="145">中国</text><text x="640" y="147">日本</text><text x="580" y="285">澳大利亚</text></g>
-   </svg><div class="mapnote">点击地图上的国家或下方国家列表选择扮演对象</div>
-  </div>
-  <div style="height:10px"></div><h2>选择你的国家</h2><div class="countrygrid" id="countryList"></div>
- </section>
- <section class="panel">
-  <h2>国家总览</h2><div id="nationCard"></div>
-  <div style="height:12px"></div><h2>国家行动</h2>
-  <div class="actions">
-   <button onclick="action('industry')">🏭 扩建工业</button><button onclick="action('research')">🔬 科技投资</button>
-   <button onclick="action('stability')">🏛️ 国内改革</button><button onclick="action('army')">🛡️ 军备建设</button>
-   <button onclick="action('diplomacy')">🤝 外交接触</button><button onclick="action('trade')">🚢 促进贸易</button>
-  </div>
-  <div style="height:12px"></div><div class="row"><button class="primary" onclick="advance()">推进一个月 ▶</button><button class="ghost" onclick="resetGame()">重新开局</button></div>
- </section>
+<section>
+<div class="stats">
+ <div class="stat"><small>国库</small><b id="treasury">$12.4B</b></div><div class="stat"><small>工业能力</small><b id="industry">82</b></div><div class="stat"><small>稳定度</small><b id="stability">76%</b></div><div class="stat"><small>国际影响</small><b id="influence">68</b></div>
 </div>
-<section class="panel">
- <div class="tabs"><button onclick="showTab('news')">世界动态</button><button onclick="showTab('diplomacy')">外交中心</button><button onclick="showTab('guide')">游戏说明</button></div>
- <div id="tab-news" class="tabcontent"><h2 style="margin-top:12px">世界新闻与国家事件</h2><div id="feed" class="feed"></div></div>
- <div id="tab-diplomacy" class="tabcontent hidden"><h2 style="margin-top:12px">外交中心</h2><p class="muted small">选择对象并提交外交议题。第一版使用本地规则模拟各国回应。</p><div class="row"><select id="dipTarget"></select><select id="dipTopic"><option value="trade">贸易协定</option><option value="nonaggression">互不侵犯</option><option value="alliance">军事同盟</option><option value="aid">经济援助</option></select></div><button style="margin-top:8px" onclick="negotiate()">发送外交提议</button><div id="dipResult" class="event" style="margin-top:9px">等待外交行动。</div></div>
- <div id="tab-guide" class="tabcontent hidden"><h2 style="margin-top:12px">玩法说明</h2><p class="small muted">选择国家后管理经济、工业、科研、稳定和军备。每次推进一个月，世界各国会根据各自利益自动行动。当前版本是可离线运行的单机原型，地图为示意性战略地图，国家数据为游戏平衡用的近似初始值，并非严谨历史统计。</p></div>
+<div class="panel">
+ <div class="panelhead"><span>📜</span> 世界纪事与局势演变 <span class="spacer"></span><span class="pill" id="eventCount">已记录 1 个事件</span></div>
+ <div id="stories">
+  <article class="story"><div class="storymeta">1936年1月1日 · 世界开局 <span class="tag">历史背景</span></div><h2>旧秩序的裂缝：一个不确定的年代</h2><p class="lead">华盛顿的新年钟声在寒冷空气中回荡。大萧条留下的创伤尚未愈合，欧洲的政治秩序正在松动，亚洲的战争阴云也没有散去。美国仍拥有巨大的工业潜力，却受到孤立主义情绪、财政约束和国内政治分歧的牵制。</p><p>白宫收到的第一批简报彼此矛盾：国务院希望谨慎维护国际贸易，陆军部担忧装备与动员能力落后，海军部则要求重新评估两洋防御。伦敦、巴黎、柏林、罗马、东京和莫斯科都在观察美国会如何使用自己的经济与外交影响力。</p><p>此刻没有任何一条道路被预先锁定。美国可以继续保持克制，也可以逐步介入国际事务；可以投资国内复苏，也可以将资源转向海军、情报与外交。历史将由接下来的命令、各国的选择以及无法预料的事件共同塑造。</p></article>
+ </div>
+ <div class="queue">
+  <div class="queuehead"><b>本回合安排 · <span id="qcount">0</span></b><span>命令可连续添加，统一发送</span></div>
+  <div id="queueList"><div class="mini">还没有安排。输入一项行动，或试试下方示例。</div></div>
+  <div class="composer"><textarea id="command" placeholder="例如：命令海军部评估在太平洋加强巡逻的方案，同时要求国务院摸清英国对欧洲局势的真实判断……"></textarea><button id="addBtn">＋ 添加</button><button class="primary" id="sendBtn">发送并模拟</button></div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px"><button class="mini" data-example="要求国务院分别向英国和法国发出照会，了解他们对欧洲安全局势的判断。">外交试探</button><button class="mini" data-example="命令海军部提交两洋舰队扩充方案，优先评估造船能力、预算和训练周期。">海军规划</button><button class="mini" data-example="让情报部门调查德国近期的军备动向，并评估消息来源的可信度。">情报调查</button></div>
+ </div>
+</div>
+<div class="panel" style="margin-top:12px">
+ <div class="tabs"><button class="active" data-tab="story">故事</button><button data-tab="diplomacy">外交会话</button><button data-tab="map">世界地图</button><button data-tab="history">历史记录</button></div>
+ <div class="panelbody" id="tabContent"><div class="mini">故事按事件生成，并记录行动、反应、影响与后续悬念。</div></div>
+</div>
 </section>
-<footer>1936 · 世界霸权 — 原型 v0.1 ｜ 本地存档保存在当前设备浏览器</footer>
+<aside class="rightcol">
+ <div class="panel advisor"><div class="panelhead">💡 总统顾问建议 <span class="spacer"></span><span class="pill">动态分析</span></div><div class="panelbody" id="advisor"><div class="advice"><b>开局建议</b><br>先建立情报与外交态势图，再决定是否扩大对外承诺。顾问会在每次模拟后依据你的命令和事件更新建议。</div></div></div>
+ <div class="panel"><div class="panelhead">🌐 主要国家动态</div><div class="panelbody" id="countries"></div></div>
+ <div class="panel"><div class="panelhead">⏱ 世界时间</div><div class="panelbody"><div style="font-size:22px;font-weight:800" id="worldDate">1936年1月1日</div><div class="mini" id="timeNote">时间由行动所需时间和事件触发，不按固定月结算。</div><div style="display:flex;gap:7px;margin-top:10px"><button id="waitBtn">等待局势发展</button><button id="resetBtn">重开世界</button></div></div></div>
+</aside>
 </main>
-<div class="modal" id="startModal"><div class="modalbox"><h1>1936 · 世界霸权</h1><p>选择一个国家，开始改写世界历史。当前为第一版可玩原型：支持国家选择、国家行动、外交提议、月度推进和本地存档。</p><label class="small muted">选择你的国家</label><select id="startCountry"></select><div style="height:12px"></div><button class="primary" style="width:100%" onclick="startGame()">建立新存档并开始</button><p class="small">历史起点：1936年1月1日</p></div></div>
+<nav class="bottomnav"><button data-tab="story">▤<br>故事</button><button data-tab="diplomacy">▤<br>外交</button><button data-tab="map">⌖<br>地图</button><button data-tab="history">◷<br>历史</button></nav>
+<div class="modal" id="modal"><div class="sheet"><h3 id="modalTitle">外交会话</h3><div id="modalBody"></div><button id="closeModal" style="margin-top:12px;width:100%">关闭</button></div></div>
 <script>
-const nations={
-GER:{name:"德国",leader:"阿道夫·希特勒",capital:"柏林",pop:67,money:42,industry:78,army:72,stability:62,ideology:"纳粹主义",goal:"扩军、重整军备并争取欧洲战略空间",color:"#8e9d9a"},
-UK:{name:"英国",leader:"乔治五世 / 斯坦利·鲍德温",capital:"伦敦",pop:47,money:85,industry:75,army:68,stability:78,ideology:"君主立宪制",goal:"维护帝国与欧洲均势"},
-FRA:{name:"法国",leader:"阿尔贝·勒布伦 / 阿尔贝·萨罗",capital:"巴黎",pop:42,money:65,industry:68,army:76,stability:61,ideology:"共和制",goal:"保障边境安全并维持欧洲秩序"},
-SOV:{name:"苏联",leader:"约瑟夫·斯大林",capital:"莫斯科",pop:170,money:58,industry:82,army:66,stability:57,ideology:"一党制社会主义",goal:"推进工业化并确保边境安全"},
-US:{name:"美国",leader:"富兰克林·罗斯福",capital:"华盛顿",pop:128,money:95,industry:90,army:45,stability:76,ideology:"联邦共和国",goal:"经济复苏并避免卷入海外战争"},
-JPN:{name:"日本",leader:"昭和天皇 / 广田弘毅",capital:"东京",pop:69,money:52,industry:70,army:75,stability:67,ideology:"帝国君主制",goal:"扩大东亚影响力并保障资源"},
-CHN:{name:"中华民国",leader:"蒋介石",capital:"南京",pop:500,money:25,industry:24,army:48,stability:39,ideology:"国民政府",goal:"国家统一、工业建设与抵御外部威胁"},
-ITA:{name:"意大利",leader:"贝尼托·墨索里尼",capital:"罗马",pop:43,money:38,industry:48,army:62,stability:69,ideology:"法西斯主义",goal:"扩大地中海与非洲影响力"},
-POL:{name:"波兰",leader:"伊格纳齐·莫希奇茨基",capital:"华沙",pop:34,money:23,industry:35,army:45,stability:64,ideology:"威权共和国",goal:"维持独立并平衡邻国压力"},
-ESP:{name:"西班牙",leader:"尼塞托·阿尔卡拉-萨莫拉",capital:"马德里",pop:24,money:20,industry:30,army:34,stability:32,ideology:"共和国",goal:"缓和国内政治对立"},
-BRA:{name:"巴西",leader:"热图利奥·瓦加斯",capital:"里约热内卢",pop:39,money:28,industry:25,army:30,stability:58,ideology:"威权政府",goal:"推进国家工业化"},
-TUR:{name:"土耳其",leader:"穆斯塔法·凯末尔·阿塔图尔克",capital:"安卡拉",pop:16,money:19,industry:22,army:35,stability:73,ideology:"共和制",goal:"现代化与维护海峡安全"},
-EGY:{name:"埃及",leader:"福阿德一世",capital:"开罗",pop:15,money:17,industry:15,army:18,stability:55,ideology:"君主制（受英国影响）",goal:"扩大自治并维护国内秩序"},
-CAN:{name:"加拿大",leader:"乔治五世 / 威廉·莱昂·麦肯齐·金",capital:"渥太华",pop:11,money:35,industry:30,army:20,stability:80,ideology:"自治领",goal:"经济复苏并维持自治"},
-AUS:{name:"澳大利亚",leader:"乔治五世 / 约瑟夫·莱昂斯",capital:"堪培拉",pop:7,money:25,industry:24,army:19,stability:78,ideology:"自治领",goal:"区域安全与经济发展"}
-};
-let state={date:{y:1936,m:1},player:"GER",turn:0,logs:[],relations:{},started:false};
 const $=id=>document.getElementById(id);
-function load(){try{let s=JSON.parse(localStorage.getItem("wh1936"));if(s)state=s}catch(e){}}
-function save(){localStorage.setItem("wh1936",JSON.stringify(state))}
-function log(msg){state.logs.unshift({date:`${state.date.y}年${state.date.m}月`,msg});state.logs=state.logs.slice(0,35);renderFeed()}
-function init(){load();let list=Object.entries(nations);$("countryList").innerHTML=list.map(([id,n])=>`<button class="countrybtn ${id===state.player?'active':''}" onclick="choose('${id}')">${n.name}<span class="muted"> · ${n.capital}</span></button>`).join("");$("startCountry").innerHTML=list.map(([id,n])=>`<option value="${id}">${n.name}（${n.capital}）</option>`).join("");$("dipTarget").innerHTML=list.filter(([id])=>id!==state.player).map(([id,n])=>`<option value="${id}">${n.name}</option>`).join("");if(!state.started){$("startModal").classList.remove("hidden")}else{$("startModal").classList.add("hidden");render()}}
-function choose(id){state.player=id;render();document.querySelectorAll(".countrybtn").forEach(b=>b.classList.remove("active"));[...document.querySelectorAll(".countrybtn")].find(b=>b.textContent.startsWith(nations[id].name)).classList.add("active");document.querySelectorAll(".country").forEach(p=>p.classList.toggle("selected",p.dataset.id===id))}
-function startGame(){state.player=$("startCountry").value;state.started=true;state.date={y:1936,m:1};state.turn=0;state.logs=[];log(`你选择了${nations[state.player].name}，以${nations[state.player].capital}为首都开始执政。世界进入1936年。`);$("startModal").classList.add("hidden");render()}
-function render(){let n=nations[state.player];$("datePill").textContent=`${state.date.y}年${state.date.m}月`; $("money").textContent=n.money+" млрд";$("industry").textContent=n.industry;$("population").textContent=n.pop+" 百万";$("stability").textContent=n.stability+"%";$("nationCard").innerHTML=`<div class="big">${n.name}</div><div class="muted small">${n.ideology} · 首都：${n.capital}</div><p class="small">国家领导人：${n.leader}</p><p class="small">战略目标：${n.goal}</p>${[['财政储备',n.money],['工业能力',n.industry],['军事实力',n.army],['社会稳定',n.stability]].map(([k,v])=>`<div class="small" style="margin-top:7px">${k}<b style="float:right">${v}</b><div class="bar"><i style="width:${Math.min(100,v)}%"></i></div></div>`).join('')}`;$("dipTarget").innerHTML=Object.entries(nations).filter(([id])=>id!==state.player).map(([id,x])=>`<option value="${id}">${x.name}</option>`).join("");renderFeed()}
-function renderFeed(){$("feed").innerHTML=state.logs.map(x=>`<div class="event"><time>${x.date}</time>${x.msg}</div>`).join("")||'<div class="muted small">暂无新闻。推进时间后将出现世界动态。</div>'}
-function action(type){if(!state.started)return;let n=nations[state.player],cost=0,msg="";if(type==="industry"){cost=12;if(n.money<cost)return alert("国库储备不足。");n.money-=cost;n.industry=Math.min(100,n.industry+4);msg="政府批准工业扩建计划。工业能力提高，财政储备减少。"}if(type==="research"){cost=9;if(n.money<cost)return alert("国库储备不足。");n.money-=cost;msg="政府增加科研拨款，研究机构开始推进新项目。"}if(type==="stability"){cost=7;if(n.money<cost)return alert("国库储备不足。");n.money-=cost;n.stability=Math.min(100,n.stability+5);msg="政府推出国内治理与民生措施，社会稳定度有所改善。"}if(type==="army"){cost=14;if(n.money<cost)return alert("国库储备不足。");n.money-=cost;n.army=Math.min(100,n.army+4);msg="国防部门获得追加预算，开始采购装备并加强训练。"}if(type==="trade"){n.money+=5;msg="政府推动对外贸易，短期财政收入有所增加。"}if(type==="diplomacy"){showTab('diplomacy');return}log(msg);render();save()}
-function negotiate(){let target=$("dipTarget").value,topic=$("dipTopic").value,n=nations[state.player],t=nations[target];let score=(n.stability+t.stability)/2+(n.money-t.money)*.15;let ok=topic==="trade"?score>35:topic==="nonaggression"?score>48:topic==="alliance"?score>70:score>60;let names={trade:"贸易协定",nonaggression:"互不侵犯条约",alliance:"军事同盟",aid:"经济援助"};let answer=ok?`对方原则上愿意讨论${names[topic]}，但要求进一步磋商具体条件。`:`对方认为目前条件不足，暂时拒绝${names[topic]}提议。`;if(ok&&topic==="trade"){n.money+=2;t.money+=1} $("dipResult").textContent=`${t.name}（${t.leader}）回应：${answer}`;log(`外交消息：你向${t.name}提出${names[topic]}，${ok?'对方愿意继续谈判':'对方暂时拒绝'}。`);render();save()}
-function advance(){if(!state.started)return;state.turn++;state.date.m++;if(state.date.m>12){state.date.m=1;state.date.y++}Object.entries(nations).forEach(([id,n])=>{n.money=Math.max(0,n.money+(n.industry/25)-2);if(id!==state.player&&Math.random()<.7){let r=Math.random();if(r<.25)n.industry=Math.min(100,n.industry+1);else if(r<.5)n.stability=Math.max(10,Math.min(100,n.stability+1));else if(r<.7)n.army=Math.min(100,n.army+1)}});let events=["欧洲各国密切关注德国的军备政策，外交部门展开新一轮评估。","国际市场出现波动，各国财政部门重新评估贸易与预算。","东亚局势持续紧张，地区国家加强外交沟通与军事戒备。","西班牙国内政治对立加深，欧洲各国关注局势走向。","多个国家公布新的工业与基础设施投资计划。","国际联盟成员就集体安全问题展开讨论。"];log(events[Math.floor(Math.random()*events.length)]);log(`${nations[state.player].name}本月财政结算完成。`);render();save()}
-function resetGame(){if(confirm("确定删除当前存档并重新开始？")){localStorage.removeItem("wh1936");location.reload()}}
-function showTab(name){["news","diplomacy","guide"].forEach(x=>$("tab-"+x).classList.toggle("hidden",x!==name))}
-document.querySelectorAll(".country").forEach(p=>p.addEventListener("click",()=>choose(p.dataset.id)));
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-init();
-</script>
-</body></html>
+const initial=()=>({date:new Date(1936,0,1),country:"美国",flag:"🇺🇸",treasury:12.4,industry:82,stability:76,influence:68,stories:[{date:"1936年1月1日",kind:"世界开局",tag:"历史背景",title:"旧秩序的裂缝：一个不确定的年代",paras:["华盛顿的新年钟声在寒冷空气中回荡。大萧条留下的创伤尚未愈合，欧洲的政治秩序正在松动，亚洲的战争阴云也没有散去。美国仍拥有巨大的工业潜力，却受到孤立主义情绪、财政约束和国内政治分歧的牵制。","白宫收到的第一批简报彼此矛盾：国务院希望谨慎维护国际贸易，陆军部担忧装备与动员能力落后，海军部则要求重新评估两洋防御。伦敦、巴黎、柏林、罗马、东京和莫斯科都在观察美国会如何使用自己的经济与外交影响力。","此刻没有任何一条道路被预先锁定。美国可以继续保持克制，也可以逐步介入国际事务；可以投资国内复苏，也可以将资源转向海军、情报与外交。历史将由接下来的命令、各国的选择以及无法预料的事件共同塑造。"]}],queue:[],history:[],advisor:[],diplomacy:[],countries:[
+{name:"英国",flag:"🇬🇧",stance:"谨慎观望",relation:42},{name:"法国",flag:"🇫🇷",stance:"寻求安全保障",relation:38},{name:"德国",flag:"🇩🇪",stance:"修正主义上升",relation:15},{name:"意大利",flag:"🇮🇹",stance:"扩张倾向",relation:10},{name:"苏联",flag:"🇷🇺",stance:"警惕西方",relation:5},{name:"日本",flag:"🇯🇵",stance:"在亚洲扩大影响",relation:8},{name:"中华民国",flag:"🇨🇳",stance:"寻求国际支持",relation:35}]});
+let S=load();
+function load(){try{const x=JSON.parse(localStorage.getItem("whe_save"));if(!x)return initial();x.date=new Date(x.date);return x}catch(e){return initial()}}
+function save(){localStorage.setItem("whe_save",JSON.stringify(S));$("saveBtn").textContent="已保存";setTimeout(()=>$("saveBtn").textContent="保存",1200)}
+function dateText(d=S.date){return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ $("datePill").textContent=dateText();$("worldDate").textContent=dateText();$("countryPill").textContent=S.flag+" "+S.country;
+ $("treasury").textContent="$"+S.treasury.toFixed(1)+"B";$("industry").textContent=S.industry;$("stability").textContent=S.stability+"%";$("influence").textContent=S.influence;
+ $("eventCount").textContent="已记录 "+(S.stories.length+1)+" 个事件";$("qcount").textContent=S.queue.length;
+ $("queueList").innerHTML=S.queue.length?S.queue.map((x,i)=>`<div class="qitem"><span class="qnum">${i+1}</span><div class="qtext">${esc(x)}</div><button data-remove="${i}">✕</button></div>`).join(""):'<div class="mini">还没有安排。输入一项行动，或试试下方示例。</div>';
+ $("stories").innerHTML=[...S.stories].reverse().map(x=>`<article class="story"><div class="storymeta">${esc(x.date)} · ${esc(x.kind)} <span class="tag">${esc(x.tag)}</span></div><h2>${esc(x.title)}</h2>${x.paras.map((p,i)=>`<p class="${i===0?'lead':''}">${esc(p)}</p>`).join("")}</article>`).join("")||'<div class="story">世界刚刚开始。</div>';
+ $("advisor").innerHTML=(S.advisor.length?S.advisor:[{title:"开局建议",text:"先建立情报与外交态势图，再决定是否扩大对外承诺。"}]).map(a=>`<div class="advice"><b>${esc(a.title)}</b><br>${esc(a.text)}</div>`).join("");
+ $("countries").innerHTML=S.countries.map(c=>`<div class="countryrow"><span class="flag">${c.flag}</span><div style="flex:1"><b>${c.name}</b><small>${c.stance}</small></div><span class="mini">关系 ${c.relation}</span></div>`).join("");
+ $("tabContent").innerHTML=tabHTML(currentTab);saveSilent();
+}
+function saveSilent(){localStorage.setItem("whe_save",JSON.stringify(S))}
+let currentTab="story";
+function tabHTML(t){
+ if(t==="story")return `<b>世界纪事</b><p class="mini">每次行动结算后，生成有背景、过程、各方反应、实际影响与后续悬念的连续叙事。最新故事显示在上方主栏。</p>`;
+ if(t==="diplomacy")return `<b>外交会话</b><p class="mini">选择国家，给其政府、领导人或外交代表发送消息。回复会参考双方关系与之前发生的事件。</p>${S.countries.map((c,i)=>`<button style="margin:4px" data-dip="${i}">${c.flag} ${c.name}</button>`).join("")}${S.diplomacy.slice(-8).reverse().map(m=>`<p><b>${esc(m.who)}：</b>${esc(m.text)}</p>`).join("")}`;
+ if(t==="map")return `<div class="mapbox"><svg viewBox="0 0 800 380" role="img" aria-label="示意世界地图"><defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#24485b"/><stop offset="1" stop-color="#14283b"/></linearGradient></defs><rect width="800" height="380" fill="url(#sea)"/><g fill="#7c8c78" stroke="#c1c8a9" stroke-width="2" opacity=".9"><path d="M75 80l48-31 79 5 35 35-13 42-34 21-12 47-41 15-31-40-36-9-23-43z"/><path d="M215 213l45 9 31 53-22 78-28-23-20-64z"/><path d="M367 70l50-22 71 15 35 36-21 30-49-4-22 32-48-12-27-40z"/><path d="M408 166l54-13 45 31-9 81-44 64-35-44-23-64z"/><path d="M536 80l71-22 91 31 30 52-49 35-68-14-43 26-41-41z"/><path d="M665 226l42-14 36 31-20 54-43-12z"/></g><g fill="#dce6e8" font-size="16" font-weight="600"><text x="120" y="120">北美</text><text x="235" y="285">南美</text><text x="425" y="110">欧洲</text><text x="430" y="235">非洲</text><text x="620" y="125">亚洲</text><text x="690" y="270">大洋洲</text></g><g fill="#f0c77c"><circle cx="157" cy="115" r="6"/><circle cx="445" cy="112" r="5"/><circle cx="585" cy="135" r="5"/></g></svg><div class="maplabel">世界地图 · 当前为界面示意图，尚未接入真实省份边界与领土变化</div></div><p class="mini">地图模块预留了国家选择、事件标记与领土变化接口。当前原型优先验证叙事与命令循环。</p>`;
+ return `<b>历史记录</b>${S.history.slice().reverse().map(h=>`<p class="mini">${esc(h.date)} · ${esc(h.text)}</p>`).join("")||'<p class="mini">尚无历史记录。</p>'}`;
+}
+function addCommand(v){v=(v||$("command").value).trim();if(!v)return;S.queue.push(v);$("command").value="";render()}
+function addDays(n){S.date=new Date(S.date.getTime()+n*86400000)}
+function simulate(){
+ if(!S.queue.length){addCommand("评估当前国际局势，并向我提交一份综合简报。");}
+ const actions=[...S.queue];S.queue=[];let days=0;let results=[];
+ actions.forEach((a,i)=>{
+  const t=a.toLowerCase();let country="",kind="政府行动",tag="政策执行",impact="",reaction="",detail="",follow="";
+  if(/日本|东京|印支|中国|远东/.test(a)){country="日本";kind="外交与亚洲事务";tag="外交试探";S.influence+=1;reaction="东京方面没有立即作出明确承诺。日本外务省倾向于保留谈判空间，同时要求驻外机构评估美国此举是否意味着政策转向。";}
+  else if(/德国|柏林|希特勒|情报|假情报|间谍/.test(a)){country="德国";kind="情报与欧洲事务";tag="秘密行动";reaction="德国方面的反应并非铁板一块：外交渠道表现克制，军事与情报部门则试图判断美国行动背后的真实意图。相关信息仍存在不确定性。";S.influence+=2;}
+  else if(/英国|伦敦|法国|巴黎|照会|大使|谈判|外交/.test(a)){country=/英国|伦敦/.test(a)?"英国":"法国";kind="外交行动";tag="外交接触";reaction=`${country}外交部门通过正式渠道确认收到信息。对方愿意继续沟通，但其承诺受到国内政治、盟友关系和对欧洲局势判断的限制。`;S.countries.find(c=>c.name===country).relation=Math.min(100,S.countries.find(c=>c.name===country).relation+2);}
+  else if(/海军|舰队|军舰|巡逻|演习|军备|陆军|空军|部署/.test(a)){kind="军事与国防";tag="军事规划";reaction="参谋部门提交初步评估：计划在纸面上可行，但舰艇维护、人员训练、补给能力与国会拨款将决定实际执行速度。邻国也可能把部署解读为政治信号。";S.treasury-=.15;S.stability=Math.max(30,S.stability-1);}
+  else if(/工业|经济|预算|贸易|建设|投资/.test(a)){kind="经济与工业";tag="经济政策";reaction="财政部与商务部门开始核算资源需求。短期内预算压力上升，但如果计划持续实施，可能改善工业产能、就业和长期战略自主性。";S.industry+=2;S.treasury-=.2;}
+  else{kind="国家政策与跨部门协调";tag="政策指令";reaction="国务院、相关部门与驻外机构开始协调执行。不同部门对优先级和风险的判断并不完全一致，具体效果仍取决于后续资源投入与外部反应。";S.influence+=1;}
+  days+=/紧急|立即|马上|突袭|动员|召见/.test(a)?1:/调查|评估|谈判|计划|准备|提交/.test(a)?3:2;
+  detail=`总统府已将第${i+1}项命令转交${country?country+"相关部门":"相关部门"}。执行单位首先核对权限、预算、人员和外交后果，并将任务拆分为可以落实的步骤。`;
+  impact=`这项命令的直接效果是启动政策流程并改变相关国家对美国意图的判断；它并不意味着目标已经自动实现。执行中的阻力、情报误差、其他国家的反制以及国内政治约束，都会影响最终结果。`;
+  follow="接下来数日，相关部门将陆续提交报告；与此同时，其他国家会根据能够观察到的信号调整自己的判断。";
+  results.push({a,kind,tag,country,reaction,detail,impact,follow});
+ });
+ addDays(Math.max(1,days));S.treasury=Math.max(1,S.treasury);S.stability=Math.min(100,S.stability);
+ const headline=results.length===1?results[0].kind+"：命令进入执行阶段":"华盛顿多线行动：数项指令同时启动";
+ const date=dateText();
+ const paras=[
+ `在${date}，白宫将本轮${actions.length}项安排正式交由相关部门处理。总统的指令并未停留在纸面上：国务院开始联系驻外使节，军方参谋部门核对部署与后勤条件，情报机构则重新审视现有线索。各部门需要在有限预算、行政权限和国内政治环境之间寻找可执行的路径。`,
+ ...results.map((r,i)=>`第${i+1}项行动——“${r.a}”。${r.detail}${r.reaction}`),
+ `从目前能够确认的情况看，本轮行动已经产生了政策信号和行政层面的变化，但不能把计划启动等同于任务完成。${results.map(r=>r.impact).join(" ")}`,
+ `更值得注意的是，国际社会并不会等待华盛顿完成内部流程。盟国会衡量美国承诺是否可信，潜在对手会寻找其中的漏洞，中立国家则会观察局势是否正在改变。某些反应可能来自公开声明，另一些则会通过外交试探、媒体消息和情报活动逐渐显现。`,
+ `下一阶段的关键在于执行反馈：哪些部门能够按期完成任务，哪些国家选择配合或抵制，以及是否出现新的突发事件。${results.map(r=>r.follow).join(" ")}历史并没有因此被写死，但本轮命令已经改变了各方接下来需要面对的局面。`
+ ];
+ const story={date,kind:headline,tag:"本轮行动结算",title:headline,paras};S.stories.push(story);S.history.push({date,text:headline+"；"+actions.join("；")});
+ S.advisor=makeAdvice(results,actions);$("timeNote").textContent=`本轮推进约 ${days} 天，依据行动类型与处理周期估算；并非固定月结算。`;
+ render();currentTab="story";document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab==="story"));
+}
+function makeAdvice(rs,acts){
+ let out=[];
+ if(rs.some(r=>r.kind.includes("军事"))){out.push({title:"军费与后勤风险",text:"本轮军事指令启动后，建议要求参谋部门把燃料、维修、训练和运输能力单独列账。若只看舰艇或部队数量，容易高估短期可执行能力。"});}
+ if(rs.some(r=>r.kind.includes("外交"))){out.push({title:"外交窗口仍未关闭",text:"对方目前保留沟通空间，但尚未作出实质承诺。建议下一步提出一个范围有限、可验证的试探性议题，避免一次性暴露全部底线。"});}
+ if(rs.some(r=>r.tag==="秘密行动")){out.push({title:"情报可信度",text:"秘密行动存在反向暴露风险。建议将来源可靠性、对手可能识别的线索，以及被误读后产生的外交代价分开评估。"});}
+ if(rs.some(r=>r.kind.includes("经济"))){out.push({title:"财政约束",text:"工业政策可能提高长期能力，但短期会挤压可用预算。建议让财政部提交分阶段拨款表，并设置中止或复核条件。"});}
+ out.push({title:"基于本轮行动的下一步",text:`你本轮安排了${acts.length}项命令。建议先检查各部门执行回报，再决定是否追加命令；特别留意公开信号是否与秘密目标发生冲突。`});
+ out.push({title:"世界局势观察",text:"下一次模拟可优先追踪德国、英国、日本对美国行动的反应。如果出现新的外交照会、媒体披露或军事部署变化，应把它作为事件节点处理，而不是简单等待固定月份。"});
+ return out;
+}
+function waitWorld(){const n=1+Math.floor(Math.random()*4);addDays(n);const options=[["欧洲外交风向出现变化","伦敦与巴黎的外交官员开始交换对德国政策的评估。两国都希望避免局势失控，但对是否采取更强硬的集体行动仍有分歧。"],["亚洲局势传来新消息","驻远东机构报告称，地区内的军事与外交活动正在增加。各方公开表态仍然谨慎，但彼此对意图的猜测正在加深。"],["华盛顿收到部门简报","国务院、陆军部和海军部提交了不同侧重点的报告。它们对风险的判断并不一致，总统需要决定哪些问题应优先处理。"]];let e=options[Math.floor(Math.random()*options.length)];S.stories.push({date:dateText(),kind:"世界动态",tag:"自主事件",title:e[0],paras:[e[1],"这条消息尚不足以改变整体战略平衡，但它为下一阶段提供了新的线索。相关国家仍在观察彼此的下一步行动，局势可能因后续决策而进一步发展。"]});S.history.push({date:dateText(),text:e[0]});S.advisor=[{title:"事件观察",text:"这次动态并非由玩家命令直接触发。建议将其与之前的外交和军事行动对照，判断是否存在关联，再决定是否介入。"}];render()}
+function showModal(i){const c=S.countries[i];$("modalTitle").textContent=c.flag+" 与"+c.name+"的外交会话";$("modalBody").innerHTML=`<p class="mini">当前关系：${c.relation} · ${esc(c.stance)}</p><input id="dipInput" placeholder="输入给${c.name}政府或外交代表的消息……"><button class="primary" id="dipSend">发送外交消息</button><div id="dipReply"></div>`;$("modal").classList.add("show");$("dipSend").onclick=()=>{let v=$("dipInput").value.trim();if(!v)return;S.diplomacy.push({who:"美国 → "+c.name,text:v});let reply=`${c.name}方面已收到美国的消息。对方表示愿意研究相关内容，但强调任何进一步安排都需要结合本国利益、国内政治和当前国际局势审慎决定。`;S.diplomacy.push({who:c.name+" → 美国",text:reply});$("dipReply").innerHTML=`<p><b>${c.name}回复：</b>${esc(reply)}</p>`;saveSilent();};}
+document.addEventListener("click",e=>{
+ if(e.target.dataset.remove!==undefined){S.queue.splice(+e.target.dataset.remove,1);render()}
+ if(e.target.dataset.example)addCommand(e.target.dataset.example);
+ if(e.target.dataset.tab){currentTab=e.target.dataset.tab;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===currentTab));$("tabContent").innerHTML=tabHTML(currentTab)}
+ if(e.target.dataset.dip!==undefined)showModal(+e.target.dataset.dip);
+});
+$("addBtn").onclick=()=>addCommand();$("command").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();addCommand()}});
+$("sendBtn").onclick=simulate;$("waitBtn").onclick=waitWorld;$("saveBtn").onclick=save;$("closeModal").onclick=()=>$("modal").classList.remove("show");
+$("resetBtn").onclick=()=>{if(confirm("确定重开世界？当前本地存档将被覆盖。")){S=initial();render()}};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
