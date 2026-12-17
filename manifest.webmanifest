@@ -1,9 +1,9 @@
 {
-  "name": "1936·世界霸权",
-  "short_name": "世界霸权",
-  "start_url": "./index.html",
+  "name": "1936 · 世界霸权",
+  "short_name": "1936世界",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#eef0f3",
-  "theme_color": "#f4f5f8",
-  "icons": []
+  "background_color": "#eef1f4",
+  "theme_color": "#eef1f4",
+  "lang": "zh-CN"
 }
