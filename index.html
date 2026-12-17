@@ -2,138 +2,124 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101a27"><link rel="manifest" href="manifest.webmanifest">
-<title>1936·世界霸权 — 地图原型</title>
-<link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet">
+<meta name="theme-color" content="#f4f5f8"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>1936 · 世界霸权</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#0c1420;--panel:#131f2d;--panel2:#1a2a3b;--line:#2b4055;--text:#e8edf3;--muted:#94a8bc;--gold:#d9b66f;--blue:#75a8d4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
-header{height:54px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#101a27;border-bottom:1px solid var(--line);position:relative;z-index:4}
-.brand{font-weight:800;letter-spacing:.4px}.date{margin-left:auto;color:var(--gold);font-variant-numeric:tabular-nums}.small{font-size:11px;color:var(--muted)}
-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;height:calc(100dvh - 54px)}
-.mapwrap{position:relative;min-width:0;min-height:340px;background:#0a1722}
-#map{position:absolute;inset:0}
-.map-tools{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;max-width:calc(100% - 24px)}
-button,.chip{background:#172638;color:#dfe8f1;border:1px solid #39516a;border-radius:7px;padding:8px 10px;font-size:12px}
-button:active{transform:scale(.98)}button.active{background:#284662;border-color:#78a9ce;color:#fff}
-.legend{position:absolute;bottom:12px;left:12px;background:#101c2bdc;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:11px;color:#b7c6d5;z-index:2}
-.inspector{position:absolute;right:12px;top:12px;width:220px;max-width:45%;background:#101c2beF;border:1px solid var(--line);border-radius:9px;padding:12px;z-index:2;display:none}
-.inspector.show{display:block}.inspector h3{margin:0 0 8px;font-size:16px}.inspector p{margin:5px 0;color:#b5c4d2;font-size:12px}
-.side{background:var(--panel);border-left:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
-.block{padding:13px;border-bottom:1px solid var(--line)}.block h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#a8bacb;margin:0 0 9px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stat{background:var(--panel2);border-radius:7px;padding:8px}.stat b{display:block;font-size:16px}.stat span{font-size:10px;color:var(--muted)}
-#story{line-height:1.55;font-size:12px;color:#d5dee8;max-height:250px;overflow:auto}
-.storyitem{padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid #293b4d}.storyitem strong{color:#e6c989;display:block;margin-bottom:4px}
-.advisor{background:#1b2c3d;border:1px solid #38516a;border-radius:8px;padding:10px;font-size:12px;line-height:1.5}
-#command{width:100%;min-height:74px;background:#0d1825;color:#edf3f8;border:1px solid #3b5269;border-radius:8px;padding:10px;resize:vertical;font:13px inherit}
-.actions{display:flex;gap:7px;margin-top:8px}.actions button{flex:1}.primary{background:#315d80;border-color:#6e9fc4}
-#status{font-size:11px;color:var(--muted);margin-top:7px}
-@media(max-width:760px){main{display:flex;flex-direction:column;height:calc(100dvh - 54px)}.mapwrap{height:54%;flex:none}.side{height:46%;border-left:0;border-top:1px solid var(--line)}.block{padding:10px}.inspector{width:175px}.legend{bottom:8px}}
-</style>
-</head>
-<body>
-<header><div class="brand">1936 · 世界霸权</div><div class="small">地图优先原型 / v1-map</div><div class="date" id="date">1936年1月1日</div></header>
-<main>
-<section class="mapwrap">
- <div id="map"></div>
- <div class="map-tools">
-  <button class="active" data-layer="political">政治</button><button data-layer="military">军事</button><button data-layer="diplomatic">外交</button><button data-layer="economic">经济</button><button id="reset">全球视角</button>
- </div>
- <div class="inspector" id="inspector"><h3 id="countryName">选择国家</h3><p id="countryType">点击地图上的地区查看信息</p><p id="countryOwner"></p><p id="countryControl"></p><button id="focusCountry">聚焦地区</button></div>
- <div class="legend">历史底图：1938年快照近似（非精确1936边界）<br>点击地区查看 · 双指缩放 · 拖动平移</div>
-</section>
-<aside class="side">
- <div class="block">
-  <h3>国家状态 · 当前玩家</h3><div style="font-weight:700;margin-bottom:8px" id="player">美国 United States</div>
-  <div class="stats"><div class="stat"><b id="treasury">68</b><span>国库指数</span></div><div class="stat"><b id="industry">82</b><span>工业指数</span></div><div class="stat"><b id="stability">71</b><span>稳定指数</span></div></div>
- </div>
- <div class="block"><h3>顾问简报 · 根据上一轮局势</h3><div class="advisor" id="advisor">总统先生，欧洲局势仍然脆弱。建议先明确本届政府的外交优先级，再决定是否扩大海军预算。当前尚未执行命令；这条建议会在每次行动结算后依据世界状态更新。</div></div>
- <div class="block"><h3>世界故事 · 事件记录</h3><div id="story">
-  <div class="storyitem"><strong>1936年1月1日 · 新年简报</strong>大萧条的余波仍在影响国际贸易。欧洲政治秩序松动，亚洲局势紧张。各国政府都在观察彼此的下一步。美国拥有强大的工业潜力，但国内孤立主义倾向仍然限制着外交行动。新一年的政策选择，将逐步改变美国与世界的关系。</div>
- </div></div>
- <div class="block">
-  <h3>向世界下达命令</h3>
-  <textarea id="command" placeholder="例如：命令国务院向英国提出海上安全磋商，同时要求海军部提交太平洋舰队现代化方案。"></textarea>
-  <div class="actions"><button id="queue">加入命令</button><button class="primary" id="execute">执行本轮命令</button></div>
-  <div id="queueList" class="small" style="margin-top:8px">待执行命令：0</div><div id="status">地图数据正在加载……</div>
- </div>
- <div class="block small">原型说明：命令执行和领土变更目前为本地规则演示，不代表真实历史推演或真正的大语言模型。游戏数据保存在本机浏览器。</div>
-</aside>
-</main>
-<script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+:root{--blue:#5276dc;--ink:#30343b;--muted:#77818d;--glass:rgba(249,250,252,.91);--line:rgba(90,102,116,.15);--shadow:0 5px 18px rgba(35,45,60,.13)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#e9edf0}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+#app{height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.status{height:27px;flex:none;background:#fafbfc;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:13px;font-weight:650;color:#222}
+.topbar{height:58px;flex:none;background:rgba(250,250,252,.97);display:flex;align-items:center;padding:0 14px;gap:15px;border-bottom:1px solid #e5e7ec;z-index:5}
+.topbar .back{font-size:29px;color:#65717d}.gametitle{font-size:23px;font-weight:750;flex:1}.topicon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#66717d}.topicon.active{color:var(--blue);background:#f4f6ff;border:1px solid #e5e9f7}
+.mapstage{position:absolute;top:85px;bottom:145px;left:0;right:0;overflow:hidden;background:#27333c;z-index:0}
+#mapViewport{position:absolute;inset:0;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 48% 46%,#45525a 0,#2c3941 55%,#202b32 100%)}
+#mapArt{width:140%;height:140%;position:absolute;left:-20%;top:-20%;transform-origin:center;transition:transform .18s ease}
+.mapgrain{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(0,0,0,.35) 100%),repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.012) 5px)}
+.maplabel{font-size:19px;fill:#e7e2d5;stroke:#27333c;stroke-width:2px;paint-order:stroke;letter-spacing:3px;font-weight:650}
+.country{stroke:#1b252c;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #1118);cursor:pointer}
+.country.selected{stroke:#f6e8b2;stroke-width:4;filter:drop-shadow(0 0 7px #fff8)}
+.countryname{fill:#f4eee0;stroke:#27333c;stroke-width:2.5;paint-order:stroke;font-size:16px;font-weight:700;pointer-events:none}
+.sea{fill:#34434b}.terrain{fill:#56615c;opacity:.45}
+.maptools{position:absolute;top:16px;left:16px;display:flex;flex-direction:column;gap:10px;z-index:2}
+.circle{width:48px;height:48px;border-radius:50%;background:rgba(250,251,252,.95);box-shadow:var(--shadow);display:grid;place-items:center;font-size:22px}
+.expandmap{position:absolute;right:16px;top:17px;z-index:2}
+.mapcaption{position:absolute;top:15px;left:80px;color:#fff;text-shadow:0 1px 4px #111;font-size:12px;font-weight:650}
+.story-dock{position:absolute;z-index:3;top:31%;bottom:145px;left:0;right:0;border-radius:30px 30px 0 0;background:rgba(247,248,250,.91);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.78);box-shadow:0 -4px 22px #1112;display:flex;flex-direction:column;transition:top .25s ease,bottom .25s ease}
+.story-dock.collapsed{top:auto;height:60px;bottom:145px}.story-dock.full{top:85px;bottom:145px;border-radius:22px 22px 0 0}
+.draghandle{height:18px;display:flex;justify-content:center;align-items:center;flex:none}.draghandle:after{content:"";width:42px;height:5px;border-radius:5px;background:#b8bdc5}
+.dockhead{height:44px;flex:none;display:flex;align-items:center;padding:0 17px;gap:10px;border-bottom:1px solid var(--line);font-size:17px;font-weight:750;color:#56616e}
+.dockhead .spacer{flex:1}.dockhead button{font-size:21px;color:#697582;padding:4px}
+.storyscroll{overflow:auto;padding:12px 16px 18px;overscroll-behavior:contain}
+.date{color:#b56b39;font-size:14px;font-weight:650;margin:10px 7px}
+.storycard{background:rgba(255,255,255,.97);border:1px solid #e1e3e6;border-radius:28px;padding:15px 16px;margin:10px 2px 16px;box-shadow:0 2px 5px #26344312}
+.storycard h2{font-size:24px;line-height:1.35;margin:0 0 15px;font-weight:800;color:#303238}
+.storycard p{font-size:17px;line-height:1.85;margin:0 0 12px;color:#35383d}
+.storycard strong{font-weight:800}.blue{color:#4c70d4;font-weight:700}.quote{border-left:3px solid #e2e5e9;padding:7px 0 7px 14px;color:#4e70cc;font-style:italic;font-size:17px;line-height:1.7}
+.embedded{background:#fff;border:1px solid #e2e5e8;border-radius:24px;padding:15px;margin:12px 2px;box-shadow:0 2px 6px #26344312}
+.embeddedhead{font-weight:750;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.chatrow{display:flex;align-items:center;gap:13px;padding:11px 7px;border-bottom:1px solid #edf0f2}
+.flag{width:52px;height:38px;border-radius:9px;box-shadow:0 1px 3px #0002;display:grid;place-items:center;font-size:24px;background:#e9edf3}
+.chatbubble{margin-left:62px;background:#f5f6f8;border-radius:18px;padding:12px 14px;font-size:16px;line-height:1.6}
+.actionbar{position:absolute;z-index:4;left:0;right:0;bottom:82px;background:linear-gradient(180deg,rgba(246,247,249,.82),rgba(246,247,249,.98));padding:10px 13px 12px;display:flex;align-items:center;gap:9px;min-height:74px;backdrop-filter:blur(14px)}
+.actionbar button{font-size:23px;color:#7b8793;width:34px;height:42px}
+.actioninput{flex:1;height:54px;border-radius:23px;background:#fff;border:1px solid #e2e4e8;box-shadow:0 2px 7px #2222;padding:0 17px;font-size:17px;outline:none;min-width:0}
+.bottomnav{height:82px;position:absolute;z-index:5;bottom:0;left:0;right:0;background:#fff;display:flex;align-items:flex-start;justify-content:space-around;padding:10px 12px 0;border-top:1px solid #e7e9ed}
+.navitem{width:20%;height:57px;display:flex;flex-direction:column;align-items:center;gap:5px;color:#687582;font-size:23px}.navitem span{font-size:11px;color:#7d8791}.navitem.active{color:var(--blue)}.navitem.active:after{content:"";width:25px;height:4px;background:var(--blue);border-radius:4px}
+.toast{position:absolute;z-index:10;top:95px;left:50%;transform:translateX(-50%);background:#202a33;color:white;padding:9px 15px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}
+.panel{position:absolute;z-index:6;inset:85px 0 82px;background:rgba(245,246,248,.97);backdrop-filter:blur(16px);display:none;flex-direction:column}.panel.open{display:flex}.panelhead{height:58px;display:flex;align-items:center;padding:0 18px;border-bottom:1px solid var(--line);font-size:20px;font-weight:750}.panelbody{overflow:auto;padding:14px}.listcard{background:white;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #2332;display:flex;gap:14px;align-items:center}.listcard .flag{width:56px;height:46px}.listcard small{color:#89929c}.primary{background:#6968ed;color:white;border-radius:30px;padding:15px;text-align:center;font-weight:750;margin-top:auto}
+@media(min-width:700px){#app{max-width:520px;margin:auto;border-left:1px solid #ddd;border-right:1px solid #ddd}.mapstage{left:calc((100% - 100vw)/2);right:calc((100% - 100vw)/2)}}
+</style></head>
+<body><div id="app">
+<div class="status"><span>09:36 ▣ ▴ ▣</span><span>VPN　5G　▮▮▮　80% ▰</span></div>
+<header class="topbar"><button class="back" onclick="toast('返回世界列表')">‹</button><div class="gametitle">1936 · 世界霸权</div><button class="topicon" onclick="toast('世界布局')">▦</button><button class="topicon active" onclick="toast('世界模拟核心')">◉</button><button class="topicon" onclick="toast('设置')">⚙</button></header>
+<main class="mapstage"><div id="mapViewport">
+<svg id="mapArt" viewBox="0 0 900 650" preserveAspectRatio="xMidYMid meet" aria-label="交互式战略地图">
+<path class="sea" d="M0 0H900V650H0Z"/>
+<path class="terrain" d="M0 80L150 30 220 90 180 180 40 210ZM480 0L610 25 700 100 640 160 530 120ZM650 400L850 350 900 480 760 600 630 520Z"/>
+<!-- deliberately stylized continental land masses and selectable 1936 states -->
+<g id="countries">
+<path class="country" data-country="英国" fill="#9b536d" d="M210 150l28-15 20 18-8 30-23 10-18-20z M185 205l15-12 14 17-12 22-18-8z"/>
+<path class="country" data-country="法国" fill="#668e75" d="M220 245l55-12 35 30-10 55-54 18-39-39z"/>
+<path class="country" data-country="德国" fill="#777d83" d="M305 205l60-12 28 35-12 56-57 8-32-39z"/>
+<path class="country" data-country="波兰" fill="#b7a15e" d="M395 220l75-8 26 35-20 48-72 4-26-34z"/>
+<path class="country" data-country="意大利" fill="#9c9857" d="M330 330l34 10 10 38 27 30-14 14-34-28-8-37-28-15z"/>
+<path class="country" data-country="苏联" fill="#a95e50" d="M475 80l170-35 145 80-15 180-110 35-150-40-60-95z"/>
+<path class="country" data-country="西班牙" fill="#b69c57" d="M125 330l88-12 32 40-25 55-92-2-28-40z"/>
+<path class="country" data-country="挪威" fill="#647f9d" d="M300 30l28-12 12 68-30 65-22-18 15-48z"/>
+<path class="country" data-country="瑞典" fill="#6e8e9c" d="M350 25l34-4 15 105-32 55-25-28 16-67z"/>
+<path class="country" data-country="芬兰" fill="#9d8ca7" d="M405 35l48-2 25 70-35 54-40-30z"/>
+<path class="country" data-country="美国" fill="#668fb0" d="M30 440l220-25 75 50-25 110-190 28-90-65z"/>
+<path class="country" data-country="日本" fill="#b45e58" d="M820 315l20-30 18 16-8 42-22 28-12-24z"/>
+<path class="country" data-country="中国" fill="#ad9b62" d="M650 310l120-30 80 70-38 100-125 12-65-66z"/>
+</g>
+<g class="countryname"><text x="215" y="165">英国</text><text x="245" y="286">法国</text><text x="318" y="240">德国</text><text x="410" y="254">波兰</text><text x="342" y="365">意大利</text><text x="600" y="180">苏联</text><text x="145" y="380">西班牙</text><text x="300" y="100">挪威</text><text x="365" y="105">瑞典</text><text x="110" y="505">美国</text><text x="690" y="380">中国</text></g>
+<g fill="#e7d7ad" stroke="#25313a" stroke-width="2"><circle cx="342" cy="236" r="5"/><circle cx="425" cy="250" r="5"/><circle cx="260" cy="270" r="5"/><circle cx="356" cy="360" r="5"/></g>
+<g fill="#fff" font-size="13" font-weight="700"><text x="300" y="215">德军集结区</text><text x="420" y="195">东欧观察哨</text><text x="520" y="430">地中海巡逻舰队</text></g>
+<g stroke="#e3d7bd" stroke-width="3" fill="none" stroke-dasharray="7 7"><path d="M345 240Q380 180 425 250"/><path d="M360 365Q420 410 520 430"/></g>
+</svg><div class="mapgrain"></div></div>
+<div class="maptools"><button class="circle" onclick="toast('搜索国家、城市或人物')">⌕</button><button class="circle" onclick="toast('军事行动图层')">▣</button><button class="circle" onclick="toast('地图工具')">⚒</button><button class="circle" onclick="toast('选择单位')">♟</button></div>
+<div class="mapcaption">1936年1月1日 · 欧洲战略态势</div><button class="circle expandmap" onclick="zoomMap(1.25)">⛶</button></main>
+<section class="story-dock" id="dock"><div class="draghandle" id="handle"></div><div class="dockhead"><span>▤</span><span id="dockTitle">主线故事</span><div class="spacer"></div><button onclick="toggleFull()">↗</button><button onclick="toggleCollapse()">—</button></div><div class="storyscroll" id="storyContent">
+<div class="date">◷ 1936年1月1日</div>
+<article class="storycard"><h2>欧洲：一个不稳定的和平</h2><p>新的一年开始了。欧洲列强在大战后的秩序中维持着脆弱的平衡。德国正在重新评估凡尔赛体系带来的限制，法国关注东部边境安全，英国则试图维持欧洲大陆的均势。</p><p>柏林、巴黎和伦敦都明白，未来数年的每一次外交选择，都可能改变欧洲的力量格局。</p><div class="quote">“和平并不意味着紧张已经消失，它只意味着各国暂时还没有选择战争。”</div></article>
+<div class="embedded"><div class="embeddedhead">🗺 地图行动</div><div>→ 德国外交关注：莱茵兰问题 · 中欧</div><div style="margin-top:8px">✈ 法国加强边境观察 · 法德边境</div></div>
+<div class="date">◷ 1936年1月2日</div><article class="storycard"><h2>柏林：内阁会议</h2><p>德国政府开始讨论未来一年的外交与经济优先事项。军备扩张、就业、原材料供应和国际关系成为内阁关注的重点。</p><p><strong>情报摘要：</strong>邻国正在密切关注德国的政策走向。</p></article>
+</div></section>
+<section class="panel" id="chatPanel"><div class="panelhead">聊天 <span style="margin-left:auto" onclick="closePanels()">✕</span></div><div class="panelbody">
+<div class="listcard" onclick="openChat('英国')"><div class="flag">🇬🇧</div><div><b>大英帝国</b><br><small>1936年1月1日 · 外交联络尚未建立</small></div><span style="margin-left:auto">›</span></div>
+<div class="listcard" onclick="openChat('法国')"><div class="flag">🇫🇷</div><div><b>法兰西第三共和国</b><br><small>1936年1月1日 · 边境安全磋商</small></div><span style="margin-left:auto">›</span></div>
+<div class="listcard" onclick="openChat('苏联')"><div class="flag">🇷🇺</div><div><b>苏联</b><br><small>尚无新消息</small></div><span style="margin-left:auto">›</span></div>
+<div class="listcard" onclick="openChat('波兰')"><div class="flag">🇵🇱</div><div><b>波兰共和国</b><br><small>尚无新消息</small></div><span style="margin-left:auto">›</span></div>
+<button class="primary" onclick="toast('新聊天：选择国家')">＋　新聊天</button></div></section>
+<section class="panel" id="galleryPanel"><div class="panelhead">图库 <span style="margin-left:auto" onclick="closePanels()">✕</span></div><div class="panelbody"><div class="listcard">📷　世界事件图片将在事件发生后收录。</div></div></section>
+<section class="panel" id="timePanel"><div class="panelhead">时间与历史 <span style="margin-left:auto" onclick="closePanels()">✕</span></div><div class="panelbody"><div class="listcard"><div><b>1936年1月1日</b><br><small>当前世界日期</small></div></div><div class="listcard"><button onclick="advanceDay()">▶ 推进一天</button><button onclick="advanceDay()">▶▶ 推进一周</button></div><div class="listcard"><b>模拟速度</b>　<button onclick="toast('速度：1×')">1×</button><button onclick="toast('速度：2×')">2×</button><button onclick="toast('速度：5×')">5×</button></div></div></section>
+<section class="panel" id="morePanel"><div class="panelhead">世界系统 <span style="margin-left:auto" onclick="closePanels()">✕</span></div><div class="panelbody">
+<div class="listcard" onclick="toast('国家数据模块正在建设')">🏛　国家与内政</div><div class="listcard" onclick="toast('外交模块正在建设')">🤝　外交关系</div><div class="listcard" onclick="toast('军事模块正在建设')">⚔　军事与战争</div><div class="listcard" onclick="toast('经济模块正在建设')">📊　经济与工业</div><div class="listcard" onclick="toast('科技模块正在建设')">🔬　科技研究</div></div></section>
+<div class="actionbar"><button onclick="showSuggestions()">♧</button><button onclick="toast('语音输入将在后续版本接入')">♩</button><input id="actionInput" class="actioninput" placeholder="添加一项行动..." onkeydown="if(event.key==='Enter')submitAction()"><button onclick="submitAction()">＋</button></div>
+<nav class="bottomnav"><button class="navitem active" data-panel="story" onclick="showStory()">▤<span>故事</span></button><button class="navitem" data-panel="chatPanel" onclick="showPanel('chatPanel',this)">▢<span>聊天</span></button><button class="navitem" data-panel="galleryPanel" onclick="showPanel('galleryPanel',this)">▧<span>图库</span></button><button class="navitem" data-panel="timePanel" onclick="showPanel('timePanel',this)">◷<span>时间</span></button><button class="navitem" data-panel="morePanel" onclick="showPanel('morePanel',this)">＋<span>更多</span></button></nav>
+<div class="toast" id="toast"></div></div>
 <script>
-const HIST_URL='https://raw.githubusercontent.com/aourednik/historical-basemaps/master/world_1938.geojson';
-const state={date:new Date(Date.UTC(1936,0,1)),layer:'political',selected:null,queue:[],events:[],changes:{},geo:null,turn:0};
-const $=id=>document.getElementById(id);
-const aliases={
- 'United States':'美国','United Kingdom':'英国','France':'法国','Germany':'德国','USSR':'苏联','Empire of Japan':'日本帝国','Italy':'意大利','China':'中国（分裂局势）','Poland':'波兰','Spain':'西班牙','Brazil':'巴西','Canada':'加拿大','Australia':'澳大利亚','India':'英属印度','British Raj':'英属印度','Dutch East Indies':'荷属东印度','French Indo-China':'法属印度支那','Ethiopia (Italy)':'意大利占领下的埃塞俄比亚','Ethiopia':'埃塞俄比亚','Manchuria':'满洲地区','Siam':'暹罗','Saudi Arabia':'沙特阿拉伯','Yugoslavia':'南斯拉夫','Czechoslovakia':'捷克斯洛伐克'
-};
-const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/bright',center:[12,24],zoom:1.35,minZoom:1,maxZoom:7,attributionControl:true});
-map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
-function nameOf(f){const p=f.properties||{};return p.NAME||p.name||p.ADMIN||p.admin||p.NAME_EN||p.SOVEREIGNT||p.name_en||'未知地区'}
-function colorFor(name){let h=0;for(let c of name)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h},42%,48%)`}
-function normalizeGeo(g){
- (g.features||[]).forEach((f,i)=>{f.id=i;let n=nameOf(f);f.properties=f.properties||{};f.properties._name=n;f.properties._display=aliases[n]||n;f.properties._controller=state.changes[n]||n;f.properties._color=colorFor(f.properties._controller);});
- return g;
-}
-function setStatus(t){$('status').textContent=t}
-function addMapLayers(g){
- map.addSource('historic',{type:'geojson',data:g,promoteId:'_name'});
- map.addLayer({id:'country-fill',type:'fill',source:'historic',paint:{'fill-color':['get','_color'],'fill-opacity':.78}});
- map.addLayer({id:'country-line',type:'line',source:'historic',paint:{'line-color':'#1a2a38','line-width':['interpolate',['linear'],['zoom'],1,.45,5,1.5]}});
- map.addLayer({id:'country-label',type:'symbol',source:'historic',layout:{'text-field':['get','_display'],'text-size':['interpolate',['linear'],['zoom'],1,9,4,12,6,14],'text-font':['Open Sans Regular'],'text-allow-overlap':false},paint:{'text-color':'#f4f0e7','text-halo-color':'#263542','text-halo-width':1.1}});
- map.on('click','country-fill',e=>{const f=e.features[0];selectFeature(f);});
- map.on('mouseenter','country-fill',()=>map.getCanvas().style.cursor='pointer');
- map.on('mouseleave','country-fill',()=>map.getCanvas().style.cursor='');
-}
-function selectFeature(f){state.selected=f;let p=f.properties; $('inspector').classList.add('show');$('countryName').textContent=p._display||p._name;$('countryType').textContent='历史实体：'+p._name;$('countryOwner').textContent='底图归属：'+p._name;$('countryControl').textContent='当前控制：'+(aliases[p._controller]||p._controller); }
-$('focusCountry').onclick=()=>{if(!state.selected)return;let c=map.getCenter();map.flyTo({center:c,zoom:Math.max(map.getZoom(),4)});};
-$('reset').onclick=()=>map.flyTo({center:[12,24],zoom:1.35});
-document.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{state.layer=b.dataset.layer;document.querySelectorAll('[data-layer]').forEach(x=>x.classList.toggle('active',x===b));applyLayer();});
-function applyLayer(){
- if(!map.getLayer('country-fill'))return;
- let opacity=state.layer==='political' ? .78 : state.layer==='military' ? .35 : state.layer==='diplomatic' ? .5 : state.layer==='economic' ? .48 : .78;
- map.setPaintProperty('country-fill','fill-opacity',opacity);
- $('status').textContent=({political:'政治图层：按历史政治实体着色。',military:'军事图层：当前演示暂无完整军队/战线数据库。',diplomatic:'外交图层：当前演示暂无完整外交关系网络。',economic:'经济图层：当前演示暂无完整资源与工业分布。'})[state.layer];
-}
-map.on('load',async()=>{
- try{let r=await fetch(HIST_URL);if(!r.ok)throw Error('HTTP '+r.status);let g=await r.json();state.geo=normalizeGeo(g);addMapLayers(state.geo);setStatus('历史边界底图已加载：1938年快照，供1936场景近似使用。');}
- catch(e){setStatus('历史边界数据加载失败。请检查网络，或稍后刷新。错误：'+e.message);}
-});
-function addStory(title,body){let d=document.createElement('div');d.className='storyitem';let s=document.createElement('strong');s.textContent=title;let p=document.createElement('div');p.textContent=body;d.append(s,p);$('story').prepend(d);}
-$('queue').onclick=()=>{let v=$('command').value.trim();if(!v)return;state.queue.push(v);$('command').value='';renderQueue();};
-function renderQueue(){$('queueList').textContent='待执行命令：'+state.queue.length+(state.queue.length?' · '+state.queue.map((x,i)=>(i+1)+'. '+x).join('；'):'');}
-function advance(days){state.date.setUTCDate(state.date.getUTCDate()+days);$('date').textContent=state.date.getUTCFullYear()+'年'+(state.date.getUTCMonth()+1)+'月'+state.date.getUTCDate()+'日';}
-function applyTerritoryDemo(cmd){
- if(!state.geo)return null;
- // Explicit demonstration command: "模拟占领：地区名 -> 国家名"
- let m=cmd.match(/模拟占领[:：]\s*(.+?)\s*(?:->|→|归属)\s*(.+)$/);
- if(!m)return null;
- let target=m[1].trim(),owner=m[2].trim(),found=null;
- for(const f of state.geo.features){if(f.properties._name.toLowerCase()===target.toLowerCase()||f.properties._display===target){found=f;break;}}
- if(!found)return '没有找到地区“'+target+'”。请使用地图点击地区查看其底图名称。';
- found.properties._controller=owner;found.properties._color=colorFor(owner);map.getSource('historic').setData(state.geo);
- return '控制权演示更新：'+found.properties._display+' 的实际控制者改为 '+owner+'。底图主权归属未被改写；这只是用于测试地图动态更新的演示操作。';
-}
-$('execute').onclick=()=>{
- if(!state.queue.length){setStatus('请先输入并加入至少一条命令。');return;}
- const cmds=[...state.queue];state.queue=[];renderQueue();state.turn++;
- let paragraphs=[];
- for(const cmd of cmds){
-  const demo=applyTerritoryDemo(cmd);
-  if(demo){paragraphs.push(demo);continue;}
-  let impact='命令已进入本地演示模拟。系统识别到这是一项政策指令，但当前原型尚未接入完整的国家AI、部门执行链和真实因果模拟。';
-  if(/外交|英国|法国|德国|日本|苏联|谈判|条约/.test(cmd))impact='国务院将把这项指令列为外交优先事项。相关国家可能根据自身利益、国内政治和既有关系作出回应；当前原型只记录政策意图，尚不伪造对方已接受的结果。';
-  else if(/工业|经济|贸易|预算|投资|建设/.test(cmd))impact='经济部门将评估资金、工业产能和国内支持。当前原型记录了经济政策方向，但不会假装已经完成真实的财政核算。';
-  else if(/军队|海军|空军|军备|动员|防御/.test(cmd))impact='军事部门将评估训练、装备、补给与战略风险。当前原型尚未进行战斗模拟，因此不会凭空改变战线或宣称部队已经抵达。';
-  paragraphs.push('总统命令：“'+cmd+'” '+impact);
- }
- advance(Math.max(1,Math.min(14,cmds.length*3)));
- let story='第'+state.turn+'轮政策记录。'+paragraphs.join(' ');
- addStory($('date').textContent+' · 第'+state.turn+'轮行动结算',story);
- $('advisor').textContent='顾问评估：本轮共有'+cmds.length+'项命令。当前最重要的是核对执行条件、资源约束和其他国家可能的反应。'+(paragraphs.some(x=>x.includes('控制权演示'))?'地图控制状态已发生一次演示性变化，请检查对应地区。':'目前尚无足够的模拟数据证明政策已经产生实际效果；下一版将接入可追踪的部门执行和国家反应。');
- $('status').textContent='本轮已记录。时间推进至 '+$('date').textContent+'。注意：除“模拟占领”测试命令外，其余命令仅记录意图，不冒充已执行的模拟结果。';
-};
+let scale=1,dx=0,dy=0,day=1,month=1,year=1936,selected=null;
+const art=document.getElementById('mapArt'),dock=document.getElementById('dock');
+function applyMap(){art.style.transform=`translate(${dx}px,${dy}px) scale(${scale})`}
+function zoomMap(f){scale=Math.max(.8,Math.min(2.8,scale*f));applyMap()}
+let drag=null;const vp=document.getElementById('mapViewport');
+vp.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,dx,dy};vp.setPointerCapture(e.pointerId)});
+vp.addEventListener('pointermove',e=>{if(!drag)return;dx=drag.dx+e.clientX-drag.x;dy=drag.dy+e.clientY-drag.y;applyMap()});
+vp.addEventListener('pointerup',e=>{drag=null});
+document.querySelectorAll('.country').forEach(p=>p.addEventListener('click',()=>{document.querySelectorAll('.country').forEach(x=>x.classList.remove('selected'));p.classList.add('selected');selected=p.dataset.country;toast('已选择：'+selected)}));
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove('show'),1900)}
+function toggleCollapse(){dock.classList.toggle('collapsed');dock.classList.remove('full')}
+function toggleFull(){dock.classList.toggle('full');dock.classList.remove('collapsed')}
+let sy=0;document.getElementById('handle').addEventListener('touchstart',e=>sy=e.touches[0].clientY);document.getElementById('handle').addEventListener('touchend',e=>{let d=e.changedTouches[0].clientY-sy;if(d<-35)toggleFull();if(d>35)toggleCollapse()});
+function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));showStory()}
+function showPanel(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));document.getElementById(id).classList.add('open');document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));if(btn)btn.classList.add('active')}
+function showStory(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));document.querySelector('[data-panel="story"]').classList.add('active')}
+function showSuggestions(){toast('建议：召开内阁会议，评估外交与经济政策')}
+function submitAction(){let input=document.getElementById('actionInput'),v=input.value.trim();if(!v)return;let card=document.createElement('article');card.className='storycard';card.innerHTML='<h2>玩家行动：已记录</h2><p></p><p class="blue">这是 UI 原型：行动已加入本地演示记录。后续接入规则引擎与 AI 后，将进行真实判定和世界状态更新。</p>';card.querySelector('p').textContent=v;document.getElementById('storyContent').prepend(card);input.value='';showStory();toast('行动已记录到演示时间线')}
+function openChat(country){toast('正在打开与 '+country+' 的外交会话')}
+function advanceDay(){day++;if(day>31){day=1;month++}if(month>12){month=1;year++}toast('时间推进至 '+year+'年'+month+'月'+day+'日')}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body></html>
+</script></body></html>
