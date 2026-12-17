@@ -18,7 +18,7 @@ function parseJSON(text){
 http.createServer((req,res)=>{
  if(req.method==='OPTIONS'){res.writeHead(204);return res.end();}
  if(req.method==='GET'&&req.url==='/api/status'){return send(res,200,{ok:true,apiConfigured:Boolean(process.env.OPENAI_API_KEY),model:MODEL,provider:'OpenAI Responses API'});}
- if(req.method==='POST'&&(req.url==='/api/ai'||req.url==='/api/world-ai')){
+ if(req.method==='POST'&&(req.url==='/api/ai'||req.url==='/api/world-ai'||req.url==='/api/command')){
   if(!process.env.OPENAI_API_KEY)return send(res,503,{error:'服务器未配置 OPENAI_API_KEY'});
   let body='';req.on('data',c=>{body+=c;if(body.length>180000){req.destroy();}});
   req.on('end',async()=>{try{
@@ -26,6 +26,11 @@ http.createServer((req,res)=>{
    if(req.url==='/api/ai'){
     const input=`你是1936年世界历史策略模拟游戏中的中立AI参谋。用中文分析局势。严格区分历史事实、游戏状态和推演建议，不要声称已经执行行动。\\n状态：${JSON.stringify(p.context||{})}\\n问题：${String(p.question||'').slice(0,4000)}`;
     const answer=await callOpenAI(input);return send(res,200,{answer});
+   }
+   if(req.url==='/api/command'){
+    const allowed=['建设民用工厂','建设军用工厂','提高稳定度','提高税率','降低税率','工业优先','民生优先','征募步兵','组建装甲部队','组建空军','全国动员','查看军事报告','查看国家报告'];
+    const input=`你是策略游戏指令解析器。把玩家自然语言指令映射到且仅映射到一个允许的标准命令。不得执行行动，不得修改数据。若无法准确匹配，返回空字符串。只输出JSON：{\"command\":\"...\"}。允许命令：${JSON.stringify(allowed)}。玩家国家：${String(p.country||'').slice(0,80)}；日期：${String(p.date||'').slice(0,40)}；原始指令：${String(p.command||'').slice(0,500)}`;
+    const parsed=parseJSON(await callOpenAI(input));const command=allowed.includes(parsed.command)?parsed.command:'';return send(res,200,{command});
    }
    const world=p.world||{};
    const input=`你是1936年架空历史策略模拟器的国家决策协调AI。根据输入的世界状态，为每个非玩家国家各生成恰好一个可执行决策。玩家国家不得被你控制。所有决策必须符合国家战略目标、国库、稳定度、外交关系、战争状态与现有条约。禁止凭空创造国家、战争结果、历史事实或资源。只输出JSON对象，不要Markdown。\\n允许 action：diplomacy（需要target，改善关系，intensity 1-8）、trade（需要target，贸易）、industry（工业投资）、mobilize（动员）、reform（国内改革）、defense（防御准备）、pressure（外交施压，需要target）、alliance（结盟，需要target且关系应友好）。\\nJSON格式：{\"actions\":[{\"country\":\"ger\",\"action\":\"mobilize\",\"target\":\"fra\",\"intensity\":3,\"reason\":\"简短中文理由\"}],\"worldNews\":\"不超过100字的世界新闻；只描述本回合数据支持的局势，不编造具体历史事件\"}\\n每个非玩家国家最多一个行动，优先避免重复无效行动。国家ID和状态：${JSON.stringify(world)}`;
@@ -43,4 +48,4 @@ http.createServer((req,res)=>{
  const url=req.url.split('?')[0],name=url==='/'?'index.html':decodeURIComponent(url.slice(1)),file=path.resolve(ROOT,name);
  if(file!==ROOT&&!file.startsWith(ROOT+path.sep))return send(res,403,{error:'Forbidden'});
  fs.readFile(file,(err,data)=>{if(err){res.writeHead(404);return res.end('Not found');}res.writeHead(200,{'Content-Type':MIME[path.extname(file)]||'application/octet-stream'});res.end(data);});
-}).listen(PORT,()=>console.log('1936 World Hegemony v0.9: http://localhost:'+PORT+' | Model: '+MODEL));
+}).listen(PORT,()=>console.log('1936 World Hegemony v0.10: http://localhost:'+PORT+' | Model: '+MODEL));
